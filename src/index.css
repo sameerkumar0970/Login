@@ -1,0 +1,247 @@
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #0c67a0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.form-container {
+  background-color: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  width: 320px;
+}
+
+.form-toggle {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.form-toggle button {
+  width: 50%;
+  padding: 12px;
+  background-color: #f3f3f3;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 10px 10px 0 0;
+  transition: all 0.3s;
+}
+
+.form-toggle .active {
+  background-color: #033452;
+  color: white;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.form input {
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.form button {
+  padding: 12px;
+  background-color: #033452;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.form button:hover {
+  background-color: #045f8a;
+}
+
+.form a {
+  color: #007bff;
+  text-decoration: none;
+  margin-bottom: 10px;
+  text-align: right;
+  font-size: 14px;
+}
+
+.form p {
+  text-align: center;
+}
+
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f4f6f9;
+}
+
+.dashboard-header {
+  background-color: #033452;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 50px;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  margin-left: 20px;
+  background-color: #e63946;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #c1121f;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.upload-section {
+  margin-top: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.upload-section h2 {
+  margin-bottom: 15px;
+}
+
+.upload-section form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-section input {
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.upload-section button {
+  padding: 10px 20px;
+  background-color: #033452;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.upload-section button:hover {
+  background-color: #045f8a;
+}
+
+.excel-upload {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.excel-preview {
+  margin-top: 15px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.excel-preview table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.excel-preview th,
+.excel-preview td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: left;
+}
+.excel-preview th {
+  background-color: #f0f0f0;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.success-message {
+  color: green;
+  margin-bottom: 10px;
+  text-align: center;
+} 
+
+.password-field {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.password-field input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px 0 0 5px;
+}
+
+.password-field .show-btn {
+  padding: 10px;
+  background-color: #f3f3f3;
+  border: 1px solid #ddd;
+  border-left: none;
+  cursor: pointer;
+  border-radius: 0 5px 5px 0;
+  font-size: 14px;
+}
+.password-field .show-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.show-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #ddd;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.show-btn:hover {
+  background-color: #033452;
+  color: white;
+}
