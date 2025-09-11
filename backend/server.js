@@ -1,6 +1,4 @@
-// =======================
-// Import Dependencies
-// =======================
+
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
@@ -10,27 +8,17 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// =======================
-// App Config
-// =======================
+
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-// =======================
-// MongoDB Connection
-// =======================
-mongoose
-  .connect(process.env.MONGO_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
+
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("✅ Connected to MongoDB Atlas"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
-// =======================
-// User Schema & Model
-// =======================
+
 const UserSchema = new mongoose.Schema({
   name: String,
   email: { type: String, unique: true },
@@ -39,9 +27,7 @@ const UserSchema = new mongoose.Schema({
 
 const User = mongoose.model("User", UserSchema);
 
-// =======================
-// Middleware: Verify JWT
-// =======================
+
 const authenticateToken = (req, res, next) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1]; // Bearer TOKEN
@@ -54,11 +40,7 @@ const authenticateToken = (req, res, next) => {
   });
 };
 
-// =======================
-// Routes
-// =======================
 
-// 🔹 Signup
 app.post("/signup", async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -78,7 +60,7 @@ app.post("/signup", async (req, res) => {
   }
 });
 
-// 🔹 Login
+
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
@@ -89,7 +71,7 @@ app.post("/login", async (req, res) => {
   if (!isMatch)
     return res.json({ success: false, message: "Invalid password" });
 
-  // Generate JWT
+  
   const token = jwt.sign({ id: user._id, email: user.email }, process.env.JWT_SECRET, {
     expiresIn: "1h",
   });
@@ -102,7 +84,7 @@ app.post("/login", async (req, res) => {
   });
 });
 
-// 🔹 Protected Route
+
 app.get("/dashboard", authenticateToken, (req, res) => {
   res.json({
     message: "Welcome to your dashboard!",
@@ -110,9 +92,7 @@ app.get("/dashboard", authenticateToken, (req, res) => {
   });
 });
 
-// =======================
-// Start Server
-// =======================
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () =>
   console.log(`🚀 Server running on http://localhost:${PORT}`)
